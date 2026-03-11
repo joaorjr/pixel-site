@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agência de Criação de Site | Pixel — Web Design Profissional</title>
+  <meta name="description" content="Criamos sites rápidos, bonitos e que convertem. Agência de criação de site 100% personalizada para a sua marca. Veja nossos projetos.">
+  <meta name="keywords" content="agência de criação de site, criação de site profissional, site para empresa, web design, agência de web design">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pixel.agency/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Agência de Criação de Site | Pixel — Web Design Profissional">
+  <meta property="og:description" content="Criamos sites rápidos, bonitos e que convertem. 100% personalizado para a sua marca.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pixel.agency/">
+  <meta property="og:image" content="https://pixel.agency/og-image.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Schema: WebSite + LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Pixel",
+        "url": "https://pixel.agency/",
+        "description": "Agência de criação de site profissional"
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Pixel",
+        "url": "https://pixel.agency/",
+        "telephone": "+55-11-99999-9999",
+        "email": "contato@pixel.agency",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "BR"
+        },
+        "sameAs": ["https://instagram.com/pixel.agency","https://linkedin.com/company/pixel-agency"]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Schema: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Quanto tempo leva para criar um site profissional?","acceptedAnswer":{"@type":"Answer","text":"Entre 3 e 7 dias úteis para a maioria dos projetos. Sites mais complexos podem levar um pouco mais, mas nunca sem prazo definido."}},
+      {"@type":"Question","name":"Quanto custa um site para empresa?","acceptedAnswer":{"@type":"Answer","text":"Cada projeto é único, então o investimento varia conforme o escopo. Entre em contato e em 24h você recebe uma proposta personalizada e sem compromisso."}},
+      {"@type":"Question","name":"O site vai ficar parecido com o de outros clientes?","acceptedAnswer":{"@type":"Answer","text":"Não. Cada projeto começa do zero, com identidade visual exclusiva para a sua marca. Nenhum template, nenhum site igual ao outro."}},
+      {"@type":"Question","name":"Preciso entender de tecnologia para contratar?","acceptedAnswer":{"@type":"Answer","text":"Zero. Você conta sua história — a gente cuida do resto. Nosso processo foi feito para ser simples do seu lado."}},
+      {"@type":"Question","name":"O site vai aparecer no Google?","acceptedAnswer":{"@type":"Answer","text":"Sim. Todos os nossos sites são entregues com SEO on-page configurado e pontuação PageSpeed acima de 90, o que favorece o ranqueamento orgânico."}},
+      {"@type":"Question","name":"Posso atualizar o conteúdo do site depois?","acceptedAnswer":{"@type":"Answer","text":"Sim. Entregamos com CMS ou painel de edição para que você possa atualizar textos e imagens sem depender de ninguém."}},
+      {"@type":"Question","name":"A Pixel faz sites para qualquer segmento?","acceptedAnswer":{"@type":"Answer","text":"Sim. Já criamos sites para restaurantes, escritórios de advocacia, clínicas, e-commerces, portfólios, startups e muito mais."}}
+    ]
+  }
+  </script>
+
+<style>
+/* ═══════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --amber:    #D97706;
+  --amber-lt: #F59E0B;
+  --red-dark: #9A1D1D;
+  --obsidian: #0C0C0C;
+  --graphite: #161616;
+  --off-white:#FAFAF8;
+  --white:    #FFFFFF;
+  --text:     #0A0A0A;
+  --muted:    #777770;
+  --border:   rgba(255,255,255,0.07);
+  --border-lt:rgba(0,0,0,0.08);
+  --radius:   12px;
+  --grad: linear-gradient(135deg, var(--amber) 0%, var(--red-dark) 100%);
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--obsidian);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom cursor ── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.08s ease, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(217,119,6,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 18px; height: 18px; }
+body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 52px; height: 52px; border-color: rgba(217,119,6,0.8); }
+@media(hover:none){.cursor,.cursor-ring{display:none;}body{cursor:auto;}}
+
+/* ── Typography ── */
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; }
+p  { line-height: 1.65; }
+a  { color: inherit; text-decoration: none; }
+
+/* ── Layout ── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.section-pad { padding: 120px 0; }
+@media(max-width:768px){ .section-pad{padding:80px 0;} .container{padding:0 20px;} }
+
+/* ── Dot grid texture ── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Utility ── */
+.amber { color: var(--amber); }
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 20px;
+}
+.tag::before { content: '■'; font-size: 7px; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--amber); color: var(--obsidian);
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+  padding: 14px 28px; border-radius: 8px; border: none; cursor: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: var(--amber-lt); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(217,119,6,0.35); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--amber);
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+  padding: 13px 28px; border-radius: 8px; border: 1.5px solid var(--amber); cursor: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-outline:hover { background: rgba(217,119,6,0.1); transform: translateY(-2px); }
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.32s; }
+.reveal-delay-4 { transition-delay: 0.44s; }
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 0;
+  transition: background 0.3s, padding 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  border-bottom: 1px solid transparent;
+}
+#nav.scrolled {
+  background: rgba(12,12,12,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 0;
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1160px; margin: 0 auto; padding: 0 32px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px;
+  color: var(--white);
+}
+.nav-logo span {
+  display: inline-block; width: 8px; height: 8px; background: var(--amber);
+  border-radius: 1px; margin-left: 2px; animation: pulse-dot 2.4s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100%{ box-shadow: 0 0 0 0 rgba(217,119,6,0.6); }
+  50%    { box-shadow: 0 0 0 6px rgba(217,119,6,0); }
+}
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.6);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta { margin-left: 8px; }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: none;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--white);
+  border-radius: 2px; transition: all 0.3s;
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--obsidian);
+  z-index: 999; flex-direction: column; align-items: center; justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+  color: var(--white); transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--amber); }
+
+@media(max-width:768px){
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .nav-inner { padding: 0 20px; }
+}
+
+/* ═══════════════════════════════════════
+   HERO — 01
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--obsidian);
+  position: relative; overflow: hidden;
+  padding-top: 80px;
+}
+
+/* Canvas particle background */
+#hero-canvas {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero-glow {
+  position: absolute; right: -10%; top: 10%; z-index: 1;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(217,119,6,0.12) 0%, transparent 65%);
+  pointer-events: none;
+  animation: float-glow 6s ease-in-out infinite;
+}
+@keyframes float-glow {
+  0%,100%{ transform: translateY(0) scale(1); }
+  50%    { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1160px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+@media(max-width:900px){
+  .hero-content { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { display: none; }
+}
+@media(max-width:768px){ .hero-content{padding:0 20px;} }
+
+.hero-kicker {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+}
+.hero-kicker::before { content:''; width:28px; height:1.5px; background:var(--amber); display:inline-block; }
+
+.hero-title { margin-bottom: 24px; color: var(--white); }
+.hero-title em { font-style: normal; color: var(--amber); }
+
+.hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.58); line-height: 1.7;
+  max-width: 480px; margin-bottom: 40px;
+}
+
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+
+.hero-stats {
+  display: flex; gap: 40px; flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 32px;
+}
+.stat-item { display: flex; flex-direction: column; gap: 4px; }
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--amber);
+}
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; }
+
+/* Hero visual — animated pixel symbol */
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.pixel-symbol {
+  width: 240px; height: 240px; position: relative;
+}
+.pixel-symbol svg { width: 100%; height: 100%; }
+.ps-outer {
+  animation: ps-outer-anim 3s ease-in-out infinite;
+}
+.ps-inner {
+  animation: ps-inner-anim 3s ease-in-out infinite 0.4s;
+}
+@keyframes ps-outer-anim {
+  0%,100%{ filter: drop-shadow(0 0 12px rgba(217,119,6,0.5)); }
+  50%    { filter: drop-shadow(0 0 32px rgba(217,119,6,0.9)); }
+}
+@keyframes ps-inner-anim {
+  0%,100%{ opacity:0.7; }
+  50%    { opacity:1; }
+}
+.hero-orbit {
+  position: absolute; inset: -40px;
+  border: 1px solid rgba(217,119,6,0.12);
+  border-radius: 50%;
+  animation: orbit-spin 18s linear infinite;
+}
+.hero-orbit::after {
+  content:''; position:absolute; top:-4px; left:50%;
+  width: 8px; height: 8px; background: var(--amber); border-radius: 50%;
+  transform: translateX(-50%);
+}
+@keyframes orbit-spin { to{ transform: rotate(360deg); } }
+
+/* ═══════════════════════════════════════
+   SERVICES — 02
+═══════════════════════════════════════ */
+#servicos { background: var(--graphite); }
+
+.services-header { margin-bottom: 64px; }
+.services-header h2 { margin-bottom: 16px; }
+.services-header p { font-size: 17px; color: rgba(255,255,255,0.5); max-width: 500px; }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+}
+@media(max-width:640px){ .services-grid{grid-template-columns:1fr;} }
+
+.service-card {
+  background: rgba(255,255,255,0.025);
+  padding: 48px 40px;
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+  cursor: none;
+}
+.service-card:hover { background: rgba(255,255,255,0.05); }
+.service-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(217,119,6,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.service-card:hover::after { opacity: 1; }
+
+.service-num {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--amber); margin-bottom: 24px; display: block;
+}
+.service-card h3 { font-size: 1.35rem; margin-bottom: 14px; color: var(--white); }
+.service-card p { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 28px; }
+.service-link {
+  font-size: 13px; font-weight: 600; color: var(--amber);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: gap 0.2s;
+}
+.service-card:hover .service-link { gap: 10px; }
+
+.services-cta { margin-top: 56px; text-align: center; }
+.services-cta p { color: rgba(255,255,255,0.4); margin-bottom: 20px; font-size: 15px; }
+
+/* ═══════════════════════════════════════
+   PROCESS — 03
+═══════════════════════════════════════ */
+#processo { background: var(--obsidian); }
+
+.process-header { margin-bottom: 72px; }
+.process-header h2 { margin-bottom: 16px; }
+.process-header p { font-size: 17px; color: rgba(255,255,255,0.5); max-width: 480px; }
+
+.process-steps {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  position: relative;
+}
+.process-steps::before {
+  content:''; position:absolute; top: 32px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
+  height: 1px; background: linear-gradient(90deg, var(--amber), var(--red-dark));
+  z-index: 0;
+}
+@media(max-width:768px){
+  .process-steps { grid-template-columns:1fr; gap: 0; }
+  .process-steps::before { display: none; }
+}
+
+.process-step {
+  padding: 0 24px 0 0; position: relative; z-index: 1;
+}
+.process-step:last-child { padding-right: 0; }
+
+.step-num-wrap {
+  width: 64px; height: 64px; margin-bottom: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--graphite);
+  border: 1px solid rgba(217,119,6,0.3);
+  border-radius: 12px;
+  position: relative;
+}
+.step-num {
+  font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--amber);
+}
+.step-connector {
+  display: none;
+}
+
+.process-step h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--white); }
+.process-step p  { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+.process-note {
+  margin-top: 64px; padding: 24px 32px;
+  border-left: 3px solid var(--amber);
+  background: rgba(217,119,6,0.05);
+  border-radius: 0 8px 8px 0;
+}
+.process-note p { font-size: 15px; color: rgba(255,255,255,0.6); font-style: italic; }
+
+@media(max-width:768px){
+  .process-step {
+    padding: 0 0 0 28px; margin-bottom: 48px;
+    border-left: 1px solid rgba(217,119,6,0.3);
+    padding-bottom: 48px;
+  }
+  .process-step:last-child { border-left-color: transparent; margin-bottom: 0; padding-bottom: 0; }
+  .step-num-wrap { margin-left: -44px; }
+}
+
+/* ═══════════════════════════════════════
+   PORTFOLIO — 04
+═══════════════════════════════════════ */
+#portfolio { background: var(--graphite); }
+
+.portfolio-header { margin-bottom: 64px; }
+.portfolio-header h2 { margin-bottom: 16px; }
+.portfolio-header p { font-size: 17px; color: rgba(255,255,255,0.5); max-width: 480px; }
+
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+@media(max-width:640px){ .portfolio-grid{grid-template-columns:1fr;} }
+
+.portfolio-card {
+  background: var(--obsidian);
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+  cursor: none; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217,119,6,0.25);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+
+.portfolio-thumb {
+  aspect-ratio: 16/9; overflow: hidden; position: relative;
+}
+.portfolio-thumb-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  transition: transform 0.4s ease;
+}
+.portfolio-card:hover .portfolio-thumb-inner { transform: scale(1.04); }
+
+/* Simulated website screenshots using CSS */
+.mock-site {
+  width: 100%; height: 100%;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+}
+.mock-nav-bar {
+  height: 36px; display: flex; align-items: center; padding: 0 16px; gap: 8px;
+  flex-shrink: 0;
+}
+.mock-nav-dot { width: 6px; height: 6px; border-radius: 50%; }
+.mock-nav-logo { margin-left: 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; }
+.mock-body { flex: 1; padding: 20px 16px; }
+.mock-hero-block {
+  height: 40%; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.mock-h1 { height: 12px; width: 65%; border-radius: 3px; }
+.mock-h1-sub { height: 8px; width: 45%; border-radius: 2px; opacity: 0.5; }
+.mock-btn { height: 24px; width: 100px; border-radius: 5px; margin-top: 8px; }
+.mock-cards {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 12px;
+}
+.mock-card { border-radius: 6px; aspect-ratio: 1; }
+
+/* Portfolio card styles — unique per project */
+.pf-1 .mock-site { background: #0a0a1a; }
+.pf-1 .mock-nav-bar { background: #0f0f2a; }
+.pf-1 .mock-nav-dot:nth-child(1){ background:#3b82f6; }
+.pf-1 .mock-nav-dot:nth-child(2){ background:rgba(59,130,246,0.4); }
+.pf-1 .mock-nav-logo { color: #fff; }
+.pf-1 .mock-h1 { background: linear-gradient(90deg,#3b82f6,#818cf8); }
+.pf-1 .mock-btn { background: #3b82f6; }
+.pf-1 .mock-card:nth-child(1){ background: #1e3a5f; }
+.pf-1 .mock-card:nth-child(2){ background: #1e2a4a; }
+.pf-1 .mock-card:nth-child(3){ background: #15243d; }
+
+.pf-2 .mock-site { background: #fafaf5; }
+.pf-2 .mock-nav-bar { background: #fff; border-bottom: 1px solid #eee; }
+.pf-2 .mock-nav-dot:nth-child(1){ background:#16a34a; }
+.pf-2 .mock-nav-dot:nth-child(2){ background:rgba(22,163,74,0.4); }
+.pf-2 .mock-nav-logo { color: #111; }
+.pf-2 .mock-h1 { background: #111; }
+.pf-2 .mock-btn { background: #16a34a; }
+.pf-2 .mock-card:nth-child(1){ background: #dcfce7; }
+.pf-2 .mock-card:nth-child(2){ background: #bbf7d0; }
+.pf-2 .mock-card:nth-child(3){ background: #86efac; }
+
+.pf-3 .mock-site { background: #180c0c; }
+.pf-3 .mock-nav-bar { background: #1a0e0e; }
+.pf-3 .mock-nav-dot:nth-child(1){ background:#dc2626; }
+.pf-3 .mock-nav-dot:nth-child(2){ background:rgba(220,38,38,0.4); }
+.pf-3 .mock-nav-logo { color: #fef2f2; }
+.pf-3 .mock-h1 { background: linear-gradient(90deg,#dc2626,#f97316); }
+.pf-3 .mock-btn { background: #dc2626; }
+.pf-3 .mock-card:nth-child(1){ background: #3b0f0f; }
+.pf-3 .mock-card:nth-child(2){ background: #2d0a0a; }
+.pf-3 .mock-card:nth-child(3){ background: #220808; }
+
+.pf-4 .mock-site { background: #0c0c14; }
+.pf-4 .mock-nav-bar { background: #12121e; }
+.pf-4 .mock-nav-dot:nth-child(1){ background:#a855f7; }
+.pf-4 .mock-nav-dot:nth-child(2){ background:rgba(168,85,247,0.4); }
+.pf-4 .mock-nav-logo { color: #fff; }
+.pf-4 .mock-h1 { background: linear-gradient(90deg,#a855f7,#ec4899); }
+.pf-4 .mock-btn { background: #a855f7; }
+.pf-4 .mock-card:nth-child(1){ background: #2d1b4e; }
+.pf-4 .mock-card:nth-child(2){ background: #251540; }
+.pf-4 .mock-card:nth-child(3){ background: #1c1032; }
+
+.portfolio-info { padding: 24px 28px; }
+.portfolio-segment {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 8px;
+}
+.portfolio-card h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 8px; }
+.portfolio-card p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 16px; }
+.portfolio-link {
+  font-size: 13px; font-weight: 600; color: var(--amber);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: gap 0.2s;
+}
+.portfolio-card:hover .portfolio-link { gap: 10px; }
+
+.portfolio-cta { margin-top: 56px; text-align: center; }
+.portfolio-cta p { color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+
+/* ═══════════════════════════════════════
+   DIFFERENTIALS — 05
+═══════════════════════════════════════ */
+#diferenciais { background: var(--obsidian); }
+
+.diff-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+@media(max-width:900px){ .diff-layout{grid-template-columns:1fr;gap:48px;} }
+
+.diff-left h2 { margin-bottom: 20px; }
+.diff-left > p { font-size: 17px; color: rgba(255,255,255,0.5); margin-bottom: 48px; max-width: 400px; }
+
+.diff-stats { display: flex; flex-direction: column; gap: 32px; }
+.diff-stat {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.diff-stat:hover { border-color: rgba(217,119,6,0.3); background: rgba(217,119,6,0.04); }
+.diff-stat-num {
+  font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+  color: var(--amber); line-height: 1; white-space: nowrap; min-width: 72px;
+}
+.diff-stat-text h4 { font-size: 14px; margin-bottom: 4px; color: var(--white); font-family:'DM Sans',sans-serif; font-weight: 600; }
+.diff-stat-text p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+.diff-items { display: flex; flex-direction: column; gap: 0; }
+.diff-item {
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start;
+}
+.diff-item:first-child { padding-top: 0; }
+.diff-item:last-child { border-bottom: none; }
+.diff-icon {
+  width: 48px; height: 48px;
+  background: rgba(217,119,6,0.1);
+  border: 1px solid rgba(217,119,6,0.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.diff-item h3 { font-size: 1rem; margin-bottom: 8px; color: var(--white); font-family:'DM Sans',sans-serif; font-weight: 600; }
+.diff-item p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS — 06
+═══════════════════════════════════════ */
+#depoimentos { background: var(--graphite); overflow: hidden; }
+
+.testimonials-header { margin-bottom: 64px; }
+.testimonials-header h2 { margin-bottom: 14px; }
+.testimonials-header p { font-size: 17px; color: rgba(255,255,255,0.5); }
+
+.testimonials-track-wrap {
+  position: relative;
+  margin: 0 -32px;
+  overflow: hidden;
+}
+.testimonials-track-wrap::before,
+.testimonials-track-wrap::after {
+  content:''; position:absolute; top:0; bottom:0; width:120px; z-index:2; pointer-events:none;
+}
+.testimonials-track-wrap::before { left:0; background: linear-gradient(90deg, var(--graphite), transparent); }
+.testimonials-track-wrap::after  { right:0; background: linear-gradient(-90deg, var(--graphite), transparent); }
+
+.testimonials-track {
+  display: flex; gap: 24px;
+  padding: 8px 32px 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.testimonials-track::-webkit-scrollbar { display: none; }
+
+.testimonial-card {
+  min-width: 340px; max-width: 340px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 32px; scroll-snap-align: start;
+  flex-shrink: 0;
+  transition: border-color 0.3s;
+}
+.testimonial-card:hover { border-color: rgba(217,119,6,0.25); }
+
+.testimonial-stars {
+  display: flex; gap: 3px; margin-bottom: 20px;
+}
+.testimonial-stars span { color: var(--amber); font-size: 14px; }
+
+.testimonial-card blockquote {
+  font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.7;
+  font-style: italic; margin-bottom: 24px;
+}
+
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne',sans-serif; font-size: 15px; font-weight: 800;
+  color: var(--obsidian); flex-shrink: 0;
+}
+.testimonial-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+.testimonial-role { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+.testimonials-nav {
+  display: flex; gap: 10px; justify-content: center; margin-top: 36px;
+}
+.t-nav-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white); font-size: 16px; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.t-nav-btn:hover { background: var(--amber); border-color: var(--amber); color: var(--obsidian); }
+
+.testimonials-cta { margin-top: 48px; text-align: center; }
+
+/* ═══════════════════════════════════════
+   FAQ — 07
+═══════════════════════════════════════ */
+#faq { background: var(--obsidian); }
+
+.faq-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+@media(max-width:900px){ .faq-layout{grid-template-columns:1fr;gap:48px;} }
+
+.faq-left h2 { margin-bottom: 16px; }
+.faq-left p { font-size: 16px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.faq-item:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+
+.faq-q {
+  width: 100%; background: none; border: none; cursor: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 0; text-align: left; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--amber); }
+.faq-q.open { color: var(--amber); }
+
+.faq-chevron {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: transform 0.3s, background 0.3s, border-color 0.3s;
+  font-size: 12px; color: var(--amber);
+}
+.faq-q.open .faq-chevron { transform: rotate(180deg); background: rgba(217,119,6,0.15); border-color: rgba(217,119,6,0.3); }
+
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.3s;
+}
+.faq-a.open { max-height: 300px; }
+.faq-a-inner {
+  padding-bottom: 22px;
+  font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.75;
+}
+
+/* ═══════════════════════════════════════
+   CONTACT — 08
+═══════════════════════════════════════ */
+#contato {
+  background: var(--graphite);
+  position: relative; overflow: hidden;
+}
+.contact-glow {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(217,119,6,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+@media(max-width:900px){ .contact-layout{grid-template-columns:1fr;gap:48px;} }
+
+.contact-left h2 { margin-bottom: 16px; }
+.contact-left > p { font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 40px; line-height: 1.7; }
+
+.contact-trust { display: flex; flex-direction: column; gap: 16px; }
+.trust-item { display: flex; align-items: center; gap: 14px; }
+.trust-icon { font-size: 18px; }
+.trust-item p { font-size: 14px; color: rgba(255,255,255,0.5); }
+.trust-item strong { color: var(--white); }
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+.form-group input, .form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 15px;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none; width: 100%;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--amber);
+  background: rgba(217,119,6,0.05);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-submit { display: flex; flex-direction: column; gap: 14px; }
+.form-submit .btn-primary { justify-content: center; padding: 16px; font-size: 15px; }
+.form-micro {
+  font-size: 12px; color: rgba(255,255,255,0.3); text-align: center;
+}
+
+.form-whatsapp {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; color: rgba(255,255,255,0.45);
+  padding: 14px; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; transition: border-color 0.2s, color 0.2s;
+}
+.form-whatsapp:hover { border-color: rgba(37,211,102,0.4); color: #25D366; }
+.form-whatsapp svg { transition: transform 0.2s; }
+.form-whatsapp:hover svg { transform: scale(1.15); }
+
+/* Success message */
+.form-success {
+  display: none; text-align: center; padding: 48px 32px;
+  flex-direction: column; align-items: center; gap: 16px;
+}
+.form-success.show { display: flex; }
+.success-icon { font-size: 48px; }
+.form-success h3 { font-family: 'Syne',sans-serif; font-size: 1.4rem; }
+.form-success p { color: rgba(255,255,255,0.5); font-size: 15px; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+#footer {
+  background: var(--obsidian);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 64px 0 32px;
+}
+
+.footer-main {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  margin-bottom: 48px;
+}
+@media(max-width:900px){ .footer-main{grid-template-columns:1fr 1fr;} }
+@media(max-width:480px){ .footer-main{grid-template-columns:1fr;} }
+
+.footer-brand .footer-logo {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px;
+  color: var(--white); margin-bottom: 14px;
+}
+.footer-brand .footer-logo span {
+  display: inline-block; width: 8px; height: 8px;
+  background: var(--amber); border-radius: 1px;
+}
+.footer-tagline {
+  font-size: 14px; color: rgba(255,255,255,0.3);
+  font-style: italic; line-height: 1.6; max-width: 220px;
+  margin-bottom: 20px;
+}
+.footer-contact { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+.footer-contact a:hover { color: var(--amber); }
+
+.footer-col h4 {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col li a { font-size: 14px; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+.footer-col li a:hover { color: var(--white); }
+
+.footer-social { display: flex; gap: 10px; margin-top: 4px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.4); font-size: 14px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.social-btn:hover { background: rgba(217,119,6,0.15); border-color: rgba(217,119,6,0.3); color: var(--amber); }
+
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 12px; color: rgba(255,255,255,0.2); transition: color 0.2s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+/* ═══════════════════════════════════════
+   GRADIENT BAND
+═══════════════════════════════════════ */
+.grad-band {
+  height: 2px;
+  background: var(--grad);
+}
+
+/* ═══════════════════════════════════════
+   SCROLL TO TOP
+═══════════════════════════════════════ */
+#scroll-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 100;
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--amber); color: var(--obsidian);
+  border: none; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.2s;
+  transform: translateY(8px);
+}
+#scroll-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+#scroll-top:hover { background: var(--amber-lt); }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="nav" aria-label="Navegação principal">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Pixel - Página inicial">
+      PIXEL<span aria-hidden="true"></span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#portfolio">Trabalhos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Como funciona</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contato" class="btn-primary nav-cta">Pedir orçamento</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <a href="#portfolio"    onclick="closeMobileMenu()">Trabalhos</a>
+  <a href="#servicos"     onclick="closeMobileMenu()">Serviços</a>
+  <a href="#processo"     onclick="closeMobileMenu()">Como funciona</a>
+  <a href="#depoimentos"  onclick="closeMobileMenu()">Depoimentos</a>
+  <a href="#faq"          onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contato" class="btn-primary" onclick="closeMobileMenu()">Pedir orçamento</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero" aria-label="Apresentação">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-kicker reveal">Agência de Criação de Site</p>
+      <h1 class="hero-title reveal reveal-delay-1">
+        Seu site novo.<br>
+        Do zero ao ar em <em>dias,</em><br>não meses.
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        A Pixel cria sites rápidos, bonitos e 100% personalizados para a sua marca — com a tecnologia mais avançada do mercado e o cuidado de quem faz cada detalhe à mão.
+      </p>
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="#contato" class="btn-primary">Quero meu site agora ↗</a>
+        <a href="#portfolio" class="btn-outline">Ver projetos</a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="stat-item">
+          <span class="stat-num" data-count="40">0</span>
+          <span class="stat-label">Sites entregues</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5 dias</span>
+          <span class="stat-label">Prazo médio</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Taxa de satisfação</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">90+</span>
+          <span class="stat-label">PageSpeed médio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="pixel-symbol">
+        <div class="hero-orbit"></div>
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="pg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D97706"/>
+              <stop offset="100%" stop-color="#9A1D1D"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Outer square -->
+          <rect class="ps-outer" x="24" y="24" width="192" height="192" rx="18"
+            fill="none" stroke="url(#pg)" stroke-width="2" filter="url(#glow)"/>
+          <!-- Inner glow fill -->
+          <rect class="ps-inner" x="44" y="44" width="152" height="152" rx="12"
+            fill="url(#pg)" opacity="0.15"/>
+          <!-- Grid of mini pixels -->
+          <g opacity="0.6">
+            <rect x="72" y="72" width="20" height="20" rx="3" fill="#D97706"/>
+            <rect x="100" y="72" width="20" height="20" rx="3" fill="#D97706" opacity="0.5"/>
+            <rect x="128" y="72" width="20" height="20" rx="3" fill="#D97706" opacity="0.25"/>
+            <rect x="72" y="100" width="20" height="20" rx="3" fill="#D97706" opacity="0.5"/>
+            <rect x="100" y="100" width="20" height="20" rx="3" fill="#D97706"/>
+            <rect x="128" y="100" width="20" height="20" rx="3" fill="#D97706" opacity="0.5"/>
+            <rect x="72" y="128" width="20" height="20" rx="3" fill="#D97706" opacity="0.25"/>
+            <rect x="100" y="128" width="20" height="20" rx="3" fill="#D97706" opacity="0.5"/>
+            <rect x="128" y="128" width="20" height="20" rx="3" fill="#D97706"/>
+          </g>
+          <!-- Center pixel highlighted -->
+          <rect x="100" y="100" width="20" height="20" rx="3" fill="#F59E0B" filter="url(#glow)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grad-band" aria-hidden="true"></div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section id="servicos" class="section-pad dot-grid" aria-labelledby="servicos-h2">
+  <div class="container">
+    <div class="services-header">
+      <p class="tag reveal">O que fazemos</p>
+      <h2 id="servicos-h2" class="reveal reveal-delay-1">Tudo que o seu negócio precisa<br>em um <em class="amber">site profissional</em></h2>
+      <p class="reveal reveal-delay-2">Não entregamos templates. Criamos a casa digital da sua marca — do conceito ao pixel final.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <h3>Site Institucional</h3>
+        <p>Apresente sua empresa com autoridade. Design exclusivo, copy estratégica e performance real que impressiona do primeiro scroll.</p>
+        <a href="#contato" class="service-link">Quero o meu <span>→</span></a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <span class="service-num">02</span>
+        <h3>Landing Page</h3>
+        <p>Uma página, um objetivo, uma conversão. Construída para transformar cada visita em venda ou lead qualificado.</p>
+        <a href="#contato" class="service-link">Quero o meu <span>→</span></a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <span class="service-num">03</span>
+        <h3>Site para E-commerce</h3>
+        <p>Venda mais com uma loja bonita, rápida e fácil de usar. Do layout ao checkout — experiência que retém e converte.</p>
+        <a href="#contato" class="service-link">Quero o meu <span>→</span></a>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <span class="service-num">04</span>
+        <h3>Redesign</h3>
+        <p>Seu site existe, mas não converte? A gente transforma. Mesma URL, nova identidade, resultado completamente diferente.</p>
+        <a href="#contato" class="service-link">Quero o meu <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="services-cta reveal">
+      <p>Qual desses você precisa?</p>
+      <a href="#contato" class="btn-primary">Falar com a Pixel</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROCESS ═══════════════════ -->
+<section id="processo" class="section-pad" aria-labelledby="processo-h2">
+  <div class="container">
+    <div class="process-header">
+      <p class="tag reveal">Como funciona</p>
+      <h2 id="processo-h2" class="reveal reveal-delay-1">Do briefing ao ar<br>em até <em class="amber">5 dias</em></h2>
+      <p class="reveal reveal-delay-2">Sem reuniões que não terminam, sem jargão técnico. Você conta o que precisa — a gente entrega.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num-wrap"><span class="step-num">01</span></div>
+        <h3>Você conta sua história</h3>
+        <p>Formulário simples. Em 10 minutos você nos diz tudo que precisamos saber sobre o seu negócio e seus objetivos.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num-wrap"><span class="step-num">02</span></div>
+        <h3>A gente cria o conceito</h3>
+        <p>Em 24h você recebe a proposta visual. Aprovado, a produção começa imediatamente — sem burocracia.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num-wrap"><span class="step-num">03</span></div>
+        <h3>Revisão e ajustes</h3>
+        <p>Duas rodadas de revisão incluídas. Nada vai ao ar sem a sua aprovação. Você tem o controle total.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num-wrap"><span class="step-num">04</span></div>
+        <h3>Seu site no ar</h3>
+        <p>Publicamos, configuramos o domínio e entregamos as chaves. Simples assim. Sem trabalho técnico do seu lado.</p>
+      </div>
+    </div>
+
+    <div class="process-note reveal">
+      <p>Projetos mais complexos podem variar o prazo — mas nunca a qualidade. E nunca sem prazo definido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
+<section id="portfolio" class="section-pad" aria-labelledby="portfolio-h2">
+  <div class="container">
+    <div class="portfolio-header">
+      <p class="tag reveal">Trabalhos</p>
+      <h2 id="portfolio-h2" class="reveal reveal-delay-1">Projetos que provam<br>o que a gente <em class="amber">promete</em></h2>
+      <p class="reveal reveal-delay-2">Cada site aqui foi criado do zero, 100% personalizado para a marca de quem contratou.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <div class="portfolio-thumb-inner">
+            <div class="mock-site pf-1">
+              <div class="mock-nav-bar">
+                <div class="mock-nav-dot"></div>
+                <div class="mock-nav-dot"></div>
+                <span class="mock-nav-logo">VORTEX</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-hero-block">
+                  <div class="mock-h1"></div>
+                  <div class="mock-h1-sub"></div>
+                  <div class="mock-btn"></div>
+                </div>
+                <div class="mock-cards">
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <p class="portfolio-segment">Fintech · Startup</p>
+          <h3>Vortex Capital</h3>
+          <p>Site institucional com foco em captação de investidores. Entregue em 4 dias.</p>
+          <a href="#contato" class="portfolio-link">Ver detalhes <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-1">
+        <div class="portfolio-thumb">
+          <div class="portfolio-thumb-inner">
+            <div class="mock-site pf-2">
+              <div class="mock-nav-bar">
+                <div class="mock-nav-dot"></div>
+                <div class="mock-nav-dot"></div>
+                <span class="mock-nav-logo" style="color:#111">TERRA</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-hero-block">
+                  <div class="mock-h1" style="background:#111"></div>
+                  <div class="mock-h1-sub" style="background:#555"></div>
+                  <div class="mock-btn"></div>
+                </div>
+                <div class="mock-cards">
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <p class="portfolio-segment">Gastronomia · E-commerce</p>
+          <h3>Terra Orgânicos</h3>
+          <p>Loja online com integração de pagamentos. Vendas cresceram 40% no primeiro mês.</p>
+          <a href="#contato" class="portfolio-link">Ver detalhes <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-2">
+        <div class="portfolio-thumb">
+          <div class="portfolio-thumb-inner">
+            <div class="mock-site pf-3">
+              <div class="mock-nav-bar">
+                <div class="mock-nav-dot"></div>
+                <div class="mock-nav-dot"></div>
+                <span class="mock-nav-logo">APEX</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-hero-block">
+                  <div class="mock-h1"></div>
+                  <div class="mock-h1-sub"></div>
+                  <div class="mock-btn"></div>
+                </div>
+                <div class="mock-cards">
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <p class="portfolio-segment">Academia · Fitness</p>
+          <h3>Apex Training</h3>
+          <p>Landing page para captação de matrículas. Conversão de 18% — acima da média do setor.</p>
+          <a href="#contato" class="portfolio-link">Ver detalhes <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="portfolio-card reveal reveal-delay-3">
+        <div class="portfolio-thumb">
+          <div class="portfolio-thumb-inner">
+            <div class="mock-site pf-4">
+              <div class="mock-nav-bar">
+                <div class="mock-nav-dot"></div>
+                <div class="mock-nav-dot"></div>
+                <span class="mock-nav-logo">MUSE</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-hero-block">
+                  <div class="mock-h1"></div>
+                  <div class="mock-h1-sub"></div>
+                  <div class="mock-btn"></div>
+                </div>
+                <div class="mock-cards">
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                  <div class="mock-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <p class="portfolio-segment">Música · Portfólio</p>
+          <h3>Muse Studio</h3>
+          <p>Portfólio e agenda para estúdio de música independente. Redesign em 3 dias.</p>
+          <a href="#contato" class="portfolio-link">Ver detalhes <span>→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-cta reveal">
+      <p>Quer um site assim?</p>
+      <a href="#contato" class="btn-primary">Falar com a Pixel ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ DIFFERENTIALS ═══════════════════ -->
+<section id="diferenciais" class="section-pad dot-grid" aria-labelledby="diferenciais-h2">
+  <div class="container">
+    <div class="diff-layout">
+      <div class="diff-left">
+        <p class="tag reveal">Por que Pixel</p>
+        <h2 id="diferenciais-h2" class="reveal reveal-delay-1">Sites feitos com intenção.<br>Entregues com <em class="amber">velocidade.</em></h2>
+        <p class="reveal reveal-delay-2">Transformamos a tecnologia mais avançada em sites que as pessoas amam usar — e que o Google adora ranquear.</p>
+
+        <div class="diff-stats reveal reveal-delay-3">
+          <div class="diff-stat">
+            <span class="diff-stat-num">90+</span>
+            <div class="diff-stat-text">
+              <h4>PageSpeed Score</h4>
+              <p>Pontuação média entregue em todos os projetos</p>
+            </div>
+          </div>
+          <div class="diff-stat">
+            <span class="diff-stat-num">5d</span>
+            <div class="diff-stat-text">
+              <h4>Prazo médio</h4>
+              <p>Do briefing ao site publicado no ar</p>
+            </div>
+          </div>
+          <div class="diff-stat">
+            <span class="diff-stat-num">100%</span>
+            <div class="diff-stat-text">
+              <h4>Aprovação na 1ª entrega</h4>
+              <p>Dos clientes aprovaram o layout sem grandes revisões</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diff-items">
+        <div class="diff-item reveal">
+          <div class="diff-icon" aria-hidden="true">✦</div>
+          <div>
+            <h3>Personalizado de verdade</h3>
+            <p>Nenhum template, nenhum site igual ao outro. Começamos do zero com a sua marca, sempre — o resultado parece feito sob medida porque foi.</p>
+          </div>
+        </div>
+        <div class="diff-item reveal reveal-delay-1">
+          <div class="diff-icon" aria-hidden="true">⚡</div>
+          <div>
+            <h3>Rápido sem abrir mão do detalhe</h3>
+            <p>Nossa tecnologia acelera a produção. Nosso olhar garante que nenhum pixel passe despercebido. Velocidade e capricho não são opostos.</p>
+          </div>
+        </div>
+        <div class="diff-item reveal reveal-delay-2">
+          <div class="diff-icon" aria-hidden="true">◈</div>
+          <div>
+            <h3>Performance que o Google valoriza</h3>
+            <p>Sites leves, rápidos e otimizados para ranquear. Entregamos com pontuação PageSpeed acima de 90 e SEO on-page configurado.</p>
+          </div>
+        </div>
+        <div class="diff-item reveal reveal-delay-3">
+          <div class="diff-icon" aria-hidden="true">◻</div>
+          <div>
+            <h3>Parceria, não fornecimento</h3>
+            <p>Você tem acesso direto a quem fez o seu site. Sem SAC, sem ticket de suporte, sem robôs. O sucesso do cliente é o nosso sucesso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section id="depoimentos" class="section-pad" aria-labelledby="depoimentos-h2">
+  <div class="container">
+    <div class="testimonials-header">
+      <p class="tag reveal">Depoimentos</p>
+      <h2 id="depoimentos-h2" class="reveal reveal-delay-1">Quem contratou,<br>voltou — e <em class="amber">contou.</em></h2>
+      <p class="reveal reveal-delay-2">A melhor avaliação é a do cliente que recebeu o site e viu resultado.</p>
+    </div>
+
+    <div class="testimonials-track-wrap reveal">
+      <div class="testimonials-track" id="testimonials-track">
+
+        <article class="testimonial-card" itemscope itemtype="https://schema.org/Review">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote itemprop="reviewBody">"O site ficou pronto em 4 dias — eu não acreditei quando vi. O design ficou muito acima do que eu esperava e as reuniões de captação melhoraram muito depois do lançamento."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg,#D97706,#9A1D1D);" aria-hidden="true">R</div>
+            <div>
+              <p class="testimonial-name" itemprop="author">Rafael Mendonça</p>
+              <p class="testimonial-role">CEO · Vortex Capital</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" itemscope itemtype="https://schema.org/Review">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote itemprop="reviewBody">"Minha loja online ficou exatamente do jeito que eu imaginava — na verdade, ficou melhor. As vendas cresceram 40% no primeiro mês. Processo tranquilo do início ao fim."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg,#16a34a,#15803d);" aria-hidden="true">A</div>
+            <div>
+              <p class="testimonial-name" itemprop="author">Ana Luiza Ferreira</p>
+              <p class="testimonial-role">Fundadora · Terra Orgânicos</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" itemscope itemtype="https://schema.org/Review">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote itemprop="reviewBody">"Contratar a Pixel foi a melhor decisão que tomei esse ano. A taxa de conversão da nossa landing page é de 18% — muito acima do que tínhamos antes. E o atendimento é excepcional."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg,#dc2626,#b91c1c);" aria-hidden="true">M</div>
+            <div>
+              <p class="testimonial-name" itemprop="author">Marcos Vinícius</p>
+              <p class="testimonial-role">Sócio · Apex Training</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" itemscope itemtype="https://schema.org/Review">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote itemprop="reviewBody">"Eu sou designer e tenho muita exigência. Mesmo assim, a entrega me surpreendeu. O processo foi claríssimo e o resultado é exatamente o que eu precisava para apresentar o meu trabalho."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg,#a855f7,#7c3aed);" aria-hidden="true">J</div>
+            <div>
+              <p class="testimonial-name" itemprop="author">Juliana Alves</p>
+              <p class="testimonial-role">Diretora Criativa · Muse Studio</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" itemscope itemtype="https://schema.org/Review">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <blockquote itemprop="reviewBody">"Tinha medo de entrar no processo porque não entendo de tecnologia. A equipe da Pixel simplificou tudo. Em 5 dias meu site estava no ar e funcionando perfeitamente."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg,#0ea5e9,#0284c7);" aria-hidden="true">C</div>
+            <div>
+              <p class="testimonial-name" itemprop="author">Carlos Eduardo</p>
+              <p class="testimonial-role">Advogado · CE Advocacia</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="testimonials-nav reveal">
+      <button class="t-nav-btn" id="t-prev" aria-label="Depoimento anterior">←</button>
+      <button class="t-nav-btn" id="t-next" aria-label="Próximo depoimento">→</button>
+    </div>
+
+    <div class="testimonials-cta reveal">
+      <a href="#contato" class="btn-primary">Quer ser o próximo? Solicitar orçamento ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section id="faq" class="section-pad dot-grid" aria-labelledby="faq-h2">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-left">
+        <p class="tag reveal">FAQ</p>
+        <h2 id="faq-h2" class="reveal reveal-delay-1">Dúvidas sobre<br>criação de site?<br><em class="amber">A gente responde.</em></h2>
+        <p class="reveal reveal-delay-2">Cada pergunta aqui é uma que nossos clientes fizeram antes de contratar. Sem respostas vagas.</p>
+      </div>
+
+      <div class="faq-list reveal" role="list">
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>Quanto tempo leva para criar um site profissional?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Entre 3 e 7 dias úteis para a maioria dos projetos. Sites mais complexos, como e-commerces com muitos produtos, podem levar um pouco mais — mas nunca sem prazo definido e comunicado previamente.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>Quanto custa um site para empresa?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Cada projeto é único, então o investimento varia conforme o escopo — tipo de site, número de páginas e funcionalidades. Entre em contato e em 24h você recebe uma proposta personalizada, clara e sem compromisso.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>O site vai ficar parecido com o de outros clientes?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Não. Cada projeto começa do zero. Nenhum template, nenhum atalho. O design é desenvolvido com base na identidade da sua marca — o resultado parece feito sob medida porque foi.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>Preciso entender de tecnologia para contratar?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Zero. Você conta sua história e nos diz o que precisa — a gente cuida de todo o resto. Nosso processo foi desenhado para ser simples do seu lado e robusto do nosso.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>O site vai aparecer no Google?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Sim. Todos os nossos sites são entregues com SEO on-page configurado — title tags, meta descriptions, headings otimizados e pontuação PageSpeed acima de 90. Isso favorece significativamente o ranqueamento orgânico.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>Posso atualizar o conteúdo do site depois?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Sim. Entregamos com CMS ou painel de edição intuitivo para que você possa atualizar textos, imagens e informações sem depender de ninguém — nem de nós.</p>
+          </div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            <span>A Pixel faz sites para qualquer segmento?</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p class="faq-a-inner">Sim. Já criamos sites para restaurantes, escritórios de advocacia, clínicas, e-commerces, portfólios de criativos, startups, academias e muito mais. Se tem marca, a gente cria o site.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contato" class="section-pad" aria-labelledby="contato-h2">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-left">
+        <p class="tag reveal">Contato</p>
+        <h2 id="contato-h2" class="reveal reveal-delay-1">Pronto para ter um site que<br><em class="amber">trabalha por você?</em></h2>
+        <p class="reveal reveal-delay-2">Me conta sobre o seu negócio. Em 24h você tem uma proposta clara, sem compromisso.</p>
+
+        <div class="contact-trust reveal reveal-delay-3">
+          <div class="trust-item">
+            <span class="trust-icon">⚡</span>
+            <p><strong>Resposta em até 24h</strong> — sem enrolação</p>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">◻</span>
+            <p><strong>Proposta personalizada</strong> — sem template de orçamento</p>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✦</span>
+            <p><strong>Sem compromisso</strong> — você decide depois de ler a proposta</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="whatsapp">Seu WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" required autocomplete="tel"
+              placeholder="(11) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Me conta um pouco sobre o seu negócio e o que você precisa</label>
+            <textarea id="mensagem" name="mensagem" required rows="4"></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-primary">Quero minha proposta →</button>
+            <p class="form-micro">Sem spam. Sem compromisso. Respondemos em até 24h.</p>
+          </div>
+        </form>
+
+        <a href="https://wa.me/5511999999999?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20uma%20proposta%20para%20o%20meu%20site."
+          class="form-whatsapp" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Prefere falar direto? Chama no WhatsApp →
+        </a>
+
+        <div class="form-success" id="form-success">
+          <div class="success-icon">■</div>
+          <h3>Mensagem recebida!</h3>
+          <p>Obrigado pelo contato. Você receberá a proposta em até 24h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grad-band" aria-hidden="true"></div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer id="footer" itemscope itemtype="https://schema.org/Organization">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo" aria-label="Pixel — Voltar ao topo" itemprop="name">
+          PIXEL<span aria-hidden="true"></span>
+        </a>
+        <p class="footer-tagline">"Cada pixel conta. O todo transforma."</p>
+        <div class="footer-contact" itemprop="contactPoint">
+          <p itemprop="telephone">+55 (11) 99999-9999</p>
+          <p><a href="mailto:contato@pixel.agency" itemprop="email">contato@pixel.agency</a></p>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Site Institucional</a></li>
+          <li><a href="#servicos">Landing Page</a></li>
+          <li><a href="#servicos">E-commerce</a></li>
+          <li><a href="#servicos">Redesign</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#portfolio">Trabalhos</a></li>
+          <li><a href="#processo">Como funciona</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Redes sociais</h4>
+        <div class="footer-social">
+          <a href="https://instagram.com/pixel.agency" target="_blank" rel="noopener"
+            class="social-btn" aria-label="Instagram da Pixel" itemprop="sameAs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://linkedin.com/company/pixel-agency" target="_blank" rel="noopener"
+            class="social-btn" aria-label="LinkedIn da Pixel" itemprop="sameAs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a href="https://behance.net/pixel-agency" target="_blank" rel="noopener"
+            class="social-btn" aria-label="Behance da Pixel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 10.5H5.5v3H9A1.5 1.5 0 009 10.5zm0-4H5.5v2.5H9A1.25 1.25 0 009 6.5zM22 7h-6V5.5h6V7zM16.88 14a2.12 2.12 0 01-2-.83h5.25a4.51 4.51 0 00.11-1A4.19 4.19 0 0016 8a4.19 4.19 0 00-4.19 4.19A4.19 4.19 0 0016 16.38a4.19 4.19 0 003.63-2.38zM16 9.63a1.75 1.75 0 011.75 1.5h-3.5A1.75 1.75 0 0116 9.63zM2 4h9.25A3.5 3.5 0 0114.5 7a3.38 3.38 0 01-1 2.38A3.75 3.75 0 0115 12.5 3.75 3.75 0 0111.25 16H2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Pixel. Todos os direitos reservados.</p>
+      <div class="footer-legal">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+<!-- ═══════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+// ── Custom cursor ──────────────────────────────────────
+const cursor     = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  rx += (mx - rx) * 0.18;
+  ry += (my - ry) * 0.18;
+  cursor.style.left     = mx + 'px';
+  cursor.style.top      = my + 'px';
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+// ── Nav scroll behavior ────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 600);
+});
+document.getElementById('scroll-top').addEventListener('click', () =>
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+);
+
+// ── Mobile menu ────────────────────────────────────────
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+// ── Reveal on scroll ───────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ── Hero canvas — floating particles ──────────────────
+(function initCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles;
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+
+  function init() {
+    particles = Array.from({ length: 55 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      size: Math.random() * 2.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      opacity: Math.random() * 0.4 + 0.1,
+    }));
+  }
+  init();
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.rect(p.x, p.y, p.size, p.size);
+      ctx.fillStyle = `rgba(217,119,6,${p.opacity})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── Count-up animation ─────────────────────────────────
+function countUp(el, target, duration = 1600) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const id = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start) + (target >= 40 ? '+' : '');
+    if (start >= target) clearInterval(id);
+  }, 16);
+}
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el  = e.target;
+      const val = parseInt(el.dataset.count);
+      countUp(el, val);
+      countObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+// ── Testimonials carousel ──────────────────────────────
+const track = document.getElementById('testimonials-track');
+const cardW = () => track.querySelector('.testimonial-card').offsetWidth + 24;
+
+document.getElementById('t-prev').addEventListener('click', () => {
+  track.scrollBy({ left: -cardW(), behavior: 'smooth' });
+});
+document.getElementById('t-next').addEventListener('click', () => {
+  track.scrollBy({ left: cardW(), behavior: 'smooth' });
+});
+
+// ── FAQ accordion ──────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item    = btn.closest('.faq-item');
+    const answer  = item.querySelector('.faq-a');
+    const isOpen  = answer.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.classList.remove('open');
+      b.setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// ── Contact form ───────────────────────────────────────
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form    = this;
+  const success = document.getElementById('form-success');
+  const btn     = form.querySelector('button[type=submit]');
+
+  btn.textContent = 'Enviando...';
+  btn.disabled    = true;
+
+  // Simulate submit
+  setTimeout(() => {
+    form.style.display    = 'none';
+    form.nextElementSibling.style.display = 'none';
+    success.classList.add('show');
+  }, 1200);
+});
+
+// ── Active nav link on scroll ──────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.style.color = '');
+      const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (link) link.style.color = 'var(--amber)';
+    }
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
